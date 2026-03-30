@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F9F8F5;
+  color: #1A1610;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.4s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9C2B5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A89E8E;
+}
+
+/* Tag input focus ring */
+.ingredient-input-wrapper:focus-within {
+  border-color: #BA7517 !important;
+  box-shadow: 0 0 0 3px rgba(186, 117, 23, 0.12);
+}
+
+/* Recipe card hover */
+.recipe-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 22, 16, 0.1);
+}
+
+/* Modal backdrop blur */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Image shimmer skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #E2DDD4 25%,
+    #EDE9E2 50%,
+    #E2DDD4 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-slide 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-slide {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Difficulty badge colours */
+.badge-easy   { background: #EAF3DE; color: #3B6D11; }
+.badge-medium { background: #FAEEDA; color: #854F0B; }
+.badge-hard   { background: #FAECE7; color: #993C1D; }
+
+/* Ingredient tag */
+.ingredient-tag {
+  background: #FAEEDA;
+  color: #854F0B;
+  border: 1px solid #FAC775;
+  animation: tag-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes tag-pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
